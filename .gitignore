@@ -1,0 +1,13 @@
+# Credenciales y entornos locales
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
