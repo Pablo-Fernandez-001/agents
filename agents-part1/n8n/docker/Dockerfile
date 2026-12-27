@@ -1,0 +1,7 @@
+FROM docker.io/n8nio/n8n:2.50.20
+
+ENV TZ=America/Guatemala
+ENV GENERIC_TIMEZONE=America/Guatemala
+ENV N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true
+
+EXPOSE 5678
