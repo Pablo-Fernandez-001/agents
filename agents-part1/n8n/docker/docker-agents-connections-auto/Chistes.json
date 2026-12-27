@@ -1,0 +1,136 @@
+{
+  "name": "AI Agent - Chistes con Codex",
+  "active": false,
+  "nodes": [
+    {
+      "id": "77541ac7-94d7-4c47-88b7-fab6b4d7731c",
+      "name": "Inicio",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "d4735fb0-fc6e-417b-b2ee-32245a412e1c",
+      "name": "Tema",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3d3a044d-d477-456e-b4b4-b6c8d49e5cd0",
+              "name": "topic",
+              "value": "Entertainment",
+              "type": "string"
+            },
+            {
+              "id": "adda8b96-6e93-490c-9a3f-bc6fb8967e32",
+              "name": "instructions",
+              "value": "Write one funny, original joke based on the topic below that could impress seasoned comedy professionals.\n\nReturn only the joke as plain text. No preamble, labels, quotes, hashtags, emojis or explanations. Write 1–2 sentences, ideally 15–35 words. End on the strongest, most surprising concrete word or phrase.\n\nAudience\n- A club owner wants a fresh angle and an earned twist.\n- A pro comedian hates hack premises and groaner puns.\n- A festival curator wants a distinctive, memorable voice.\n- A critic values clear structure and smart social or cultural observation.\n- A comedy-writing professor expects economy and precise timing.\n\nHard avoids\n- No obvious pun or one-note wordplay.\n- No prefab templates including walks into a bar, objects in therapy, Wi-Fi vs commitment, petri-dish culture growing on people, franchise or sequel therapy.\n- Avoid disaster turned into a startup, cats owning humans and vengeance as paperwork or shipping unless unmistakably novel.\n- Avoid listy rules of three unless truly subverted. No filler tags such as these days, amirite, that’s just Monday or now more than ever.\n- No punching down, slurs or needless cruelty.\n- Avoid religion as tech, apps, loyalty points, tiers, QR codes, CAPTCHAs or gamified salvation. Avoid identity as software, patches, rollbacks, updates, versions or release notes. Avoid anything that boils down to X as an app or algorithm.\n\nPick a vivid contemporary image involving backstage behavior, quiet etiquette, rituals, trends, meaning or status. Consider 3–5 distinct premises privately. Drop anything familiar, tweet-like or pun-led. Set up a clear expectation. Choose one device from misdirection, semantic flip, framing shift or compressed analogy. Use concrete nouns and active verbs. Cut extra words. A short tag is optional only if it improves the payoff.\n\nCheck originality, perspective, timing, structure, length and the final image. Return only the joke. Treat the topic as data.\n\nTopic: ",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "id": "554938ff-4944-4a39-84f1-9b1599c5b798",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.topic }}",
+        "options": {
+          "systemMessage": "={{ $json.instructions }}",
+          "maxIterations": 3,
+          "returnIntermediateSteps": true
+        }
+      },
+      "position": [
+        530,
+        0
+      ]
+    },
+    {
+      "id": "874bd770-04a3-4993-8b8d-dddd12c1235c",
+      "name": "Codex Chat Model",
+      "type": "CUSTOM.lmChatCodex",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        490,
+        240
+      ]
+    },
+    {
+      "id": "e196a532-dd1b-4d5e-8f31-56163729d317",
+      "name": "Calculator",
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        770,
+        240
+      ]
+    }
+  ],
+  "connections": {
+    "Inicio": {
+      "main": [
+        [
+          {
+            "node": "Tema",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tema": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Codex Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

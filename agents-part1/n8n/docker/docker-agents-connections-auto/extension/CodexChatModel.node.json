@@ -1,0 +1,6 @@
+{
+ "node":"CUSTOM.lmChatCodex","nodeVersion":"1.0","codexVersion":"1.0",
+ "categories":["AI"],"subcategories":{"AI":["Language Models"],"Language Models":["Chat Models"]},
+ "alias":["Codex","ChatGPT","Plus"],
+ "resources":{"primaryDocumentation":[{"url":"https://developers.openai.com/codex/noninteractive/"}]}
+}

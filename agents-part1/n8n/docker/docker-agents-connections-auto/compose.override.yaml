@@ -1,0 +1,20 @@
+services:
+  claude:
+    profiles: [desactivado]
+  gemini:
+    profiles: [desactivado]
+  copilot:
+    profiles: [desactivado]
+volumes:
+  session:
+    name: docker-agents-connections_session
+    external: true
+  claude_home:
+    name: docker-agents-connections_claude_home
+    external: true
+  gemini_home:
+    name: docker-agents-connections_gemini_home
+    external: true
+  copilot_home:
+    name: docker-agents-connections_copilot_home
+    external: true

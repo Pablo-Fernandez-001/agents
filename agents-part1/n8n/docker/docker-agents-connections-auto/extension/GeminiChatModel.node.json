@@ -1,0 +1,22 @@
+{
+  "node": "CUSTOM.lmChatGemini",
+  "nodeVersion": "1.0",
+  "codexVersion": "1.0",
+  "categories": [
+    "AI"
+  ],
+  "subcategories": {
+    "AI": [
+      "Language Models"
+    ],
+    "Language Models": [
+      "Chat Models"
+    ]
+  },
+  "alias": [
+    "Gemini"
+  ],
+  "resources": {
+    "primaryDocumentation": []
+  }
+}

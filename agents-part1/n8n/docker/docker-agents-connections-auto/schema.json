@@ -1,0 +1,1 @@
+{"type":"object","properties":{"answer":{"type":"string"},"tool":{"type":"string"},"arguments":{"type":"string"}},"required":["answer","tool","arguments"],"additionalProperties":false}

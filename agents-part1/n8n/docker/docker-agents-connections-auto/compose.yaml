@@ -1,0 +1,75 @@
+name: docker-agents-connections
+services:
+  codex:
+    build: .
+    restart: unless-stopped
+    init: true
+    volumes:
+      - session:/home/node/.codex
+    networks:
+      private:
+        aliases: [codex-agents, codex-pablo]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 128
+  claude:
+    build:
+      context: .
+      dockerfile: Dockerfile.providers
+      target: claude
+    restart: unless-stopped
+    init: true
+    volumes:
+      - claude_home:/home/node
+    networks:
+      private:
+        aliases: [claude-agents, claude-pablo]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 192
+  gemini:
+    build:
+      context: .
+      dockerfile: Dockerfile.providers
+      target: gemini
+    restart: unless-stopped
+    init: true
+    volumes:
+      - gemini_home:/home/node
+    networks:
+      private:
+        aliases: [gemini-agents, gemini-pablo]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 192
+  copilot:
+    build:
+      context: .
+      dockerfile: Dockerfile.providers
+      target: copilot
+    restart: unless-stopped
+    init: true
+    volumes:
+      - copilot_home:/home/node
+    networks:
+      private:
+        aliases: [copilot-agents, copilot-pablo]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 192
+volumes:
+  copilot_home:
+    external: true
+    name: docker-agents-connections_copilot_home
+  gemini_home:
+    external: true
+    name: docker-agents-connections_gemini_home
+  claude_home:
+    external: true
+    name: docker-agents-connections_claude_home
+  session:
+    external: true
+    name: docker-agents-connections_session
+networks:
+  private:
+    name: docker-agents-connections-net

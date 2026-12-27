@@ -1,0 +1,136 @@
+{
+  "name": "AI Agent - Prueba de herramienta",
+  "active": false,
+  "nodes": [
+    {
+      "id": "77541ac7-94d7-4c47-88b7-fab6b4d7731c",
+      "name": "Inicio",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "id": "d4735fb0-fc6e-417b-b2ee-32245a412e1c",
+      "name": "Tema",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3d3a044d-d477-456e-b4b4-b6c8d49e5cd0",
+              "name": "topic",
+              "value": "Calcula 23 por 19 usando Calculator exactamente una vez. Devuelve solo el resultado.",
+              "type": "string"
+            },
+            {
+              "id": "adda8b96-6e93-490c-9a3f-bc6fb8967e32",
+              "name": "instructions",
+              "value": "Usa la herramienta Calculator para las operaciones y responde usando el resultado de la herramienta.",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "id": "554938ff-4944-4a39-84f1-9b1599c5b798",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.topic }}",
+        "options": {
+          "systemMessage": "={{ $json.instructions }}",
+          "maxIterations": 3,
+          "returnIntermediateSteps": true
+        }
+      },
+      "position": [
+        530,
+        0
+      ]
+    },
+    {
+      "id": "874bd770-04a3-4993-8b8d-dddd12c1235c",
+      "name": "Codex Chat Model",
+      "type": "CUSTOM.lmChatCodex",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        490,
+        240
+      ]
+    },
+    {
+      "id": "e196a532-dd1b-4d5e-8f31-56163729d317",
+      "name": "Calculator",
+      "type": "@n8n/n8n-nodes-langchain.toolCalculator",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        770,
+        240
+      ]
+    }
+  ],
+  "connections": {
+    "Inicio": {
+      "main": [
+        [
+          {
+            "node": "Tema",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tema": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calculator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Codex Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
