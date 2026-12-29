@@ -12,7 +12,7 @@ Necesitas Windows con Node.js 18 o posterior, Docker Desktop en modo de contened
 
 1. Guarda tus flujos, espera a que terminen las ejecuciones y haz una copia de seguridad de n8n. El instalador puede reiniciar n8n y detener servicios que desactives.
 2. Extrae **todo** el ZIP en una carpeta nueva. Mantén los volúmenes de Docker y la instalación anterior. Abre Docker Desktop e inicia n8n.
-3. Abre **instalar.bat**. Si detecta varias instancias, escribe el número del contenedor principal que quieras configurar.
+3. Abre **configurar.bat**. Si detecta varias instancias, escribe el número del contenedor principal que quieras configurar.
 4. Escribe la lista de proveedores activos. La selección reemplaza la anterior. Si aparece una selección previa, Enter permite conservarla.
 5. Elige **P** o **C**. Revisa el resumen y pulsa **S** para aplicar. Otra respuesta cancela antes de modificar la instalación.
 6. Si falta una sesión, sigue las indicaciones oficiales de ese proveedor. Si aparece un código temporal, úsalo únicamente en el proceso de autorización del proveedor. El BAT no sustituye el inicio de sesión, la autenticación de dos factores ni las autorizaciones del navegador.
@@ -78,7 +78,7 @@ docker compose -p docker-agents-connections exec gemini agy models
 docker compose -p docker-agents-connections exec copilot node /opt/vendor.mjs status
 ```
 
-Consulta únicamente los proveedores activos. Para ejecutar la instalación sin iniciar nuevos procesos de autorización, usa `.\instalar.bat --sin-login`. El menú sigue apareciendo y las cuentas sin sesión quedan pendientes. Este comando puede modificar la instalación.
+Consulta únicamente los proveedores activos. Para ejecutar la instalación sin iniciar nuevos procesos de autorización, usa `.\configurar.bat --sin-login`. El menú sigue apareciendo y las cuentas sin sesión quedan pendientes. Este comando puede modificar la instalación.
 
 | Síntoma | Acción |
 |---|---|
@@ -87,7 +87,7 @@ Consulta únicamente los proveedores activos. Para ejecutar la instalación sin 
 | No se puede proteger el archivo de conexión | Usa un volumen Docker compatible con permisos privados o elige C. |
 | La lista está vacía | Comprueba la sesión, espera 60 segundos y recarga el editor. Si es posible, prueba Default. |
 | El BAT detecta dos volúmenes o una clave distinta | Conserva los datos. Comprueba qué volumen usaba tu instalación anterior antes de volver a ejecutar el BAT. |
-| Error 429 del servicio local | Espera a que termine la otra petición al proveedor. |
+| 429 Hay una tarea en curso | Comprueba que el contenedor use la versión FIFO. Consulta README.md. |
 | Error 502 o 504 | Revisa sesión, cuota, salida JSON y duración. El límite del servicio es 600 segundos. |
 
 ## 6. Actualización y alcance
@@ -96,4 +96,4 @@ El BAT mantiene el proyecto `docker-agents-connections` y puede reutilizar volú
 
 Para retirar las conexiones automáticas, selecciona **0**. Si quieres retirar también la extensión, sustituye sus nodos en tus flujos, mueve `.n8n/custom/codex-chat-model-local` fuera de `custom` y reinicia n8n. Revisa por separado las credenciales, las sesiones y los ejemplos que decidas conservar.
 
-Esta integración privada usa plantillas desde n8n 1.82. Las versiones y las políticas del servidor pueden cambiar su comportamiento. Las pruebas de esta actualización utilizaron LangChain con respuestas simuladas y un entorno Docker simulado. Falta validar la interfaz, los permisos de volumen y las sesiones reales en tu PC.
+Esta integración privada usa plantillas desde n8n 1.82. Las versiones y las políticas del servidor pueden cambiar su comportamiento. Consulta en README.md las pruebas de esta versión. Falta validar la interfaz, los permisos de volumen y las sesiones reales en tu PC.

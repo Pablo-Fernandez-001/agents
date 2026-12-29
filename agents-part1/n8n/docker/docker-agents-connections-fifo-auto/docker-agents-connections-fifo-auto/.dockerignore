@@ -1,0 +1,8 @@
+*
+!bridge.mjs
+!Dockerfile
+!schema.json
+!catalog.mjs
+!Dockerfile.providers
+!vendor.mjs
+!models.mjs

@@ -1,0 +1,25 @@
+FROM node:24-bookworm-slim AS base
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl git unzip xz-utils procps && rm -rf /var/lib/apt/lists/* && mkdir -p /work /home/node/.bridge && chown -R node:node /work /home/node
+WORKDIR /opt
+COPY bridge.mjs catalog.mjs vendor.mjs models.mjs schema.json ./
+ENV CODEX_HOME=/home/node/.bridge
+WORKDIR /work
+CMD ["node","/opt/bridge.mjs"]
+
+FROM base AS claude
+RUN cd /opt && npm install --no-audit --no-fund @anthropic-ai/claude-code@2.1.358 @anthropic-ai/claude-agent-sdk@0.3.358 && /opt/node_modules/.bin/claude --version
+ENV PATH=/opt/node_modules/.bin:$PATH PROVIDER=claude
+USER node
+
+FROM base AS copilot
+RUN cd /opt && npm install --no-audit --no-fund @github/copilot-sdk@1.0.34 @github/copilot@1.0.129 && /opt/node_modules/.bin/copilot --version
+ENV PATH=/opt/node_modules/.bin:$PATH PROVIDER=copilot
+USER node
+
+FROM base AS gemini
+USER node
+RUN curl -fsSL https://antigravity.google/cli/install.sh -o /tmp/agy-install.sh && bash /tmp/agy-install.sh && /home/node/.local/bin/agy --version
+USER root
+RUN install -m 755 /home/node/.local/bin/agy /usr/local/bin/agy && rm -f /tmp/agy-install.sh
+ENV PROVIDER=gemini
+USER node
