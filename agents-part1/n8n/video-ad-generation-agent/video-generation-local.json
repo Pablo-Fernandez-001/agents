@@ -1,0 +1,224 @@
+{
+  "name": "Anuncio en tarjetas · local",
+  "nodes": [
+    {
+      "name": "Formulario",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "parameters": {
+        "formTitle": "Anuncio local en tarjetas",
+        "formDescription": "Ejercicio local sin APIs de pago.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Concept",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Product",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "6058c628-2ba8-43b6-bb72-09b560dde4f0",
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Crear storyboard",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "parameters": {
+        "promptType": "define",
+        "text": "=Concepto: {{ $json.Concept }}\nProducto: {{ $json.Product }}",
+        "options": {
+          "systemMessage": "Create exactly three Spanish storyboard cards: beginning, middle, end. Each prompt must be plain text under 350 characters. No music or audio. Return the requested JSON object.",
+          "maxIterations": 5
+        },
+        "hasOutputParser": true
+      },
+      "id": "5df02c67-0d51-472c-9688-5d29c72ccdab",
+      "position": [
+        300,
+        0
+      ]
+    },
+    {
+      "name": "Ollama 3",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "parameters": {
+        "model": "qwen2.5:7b",
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "id": "31246633-b86b-481a-aa01-2b0e15814e59",
+      "position": [
+        600,
+        0
+      ]
+    },
+    {
+      "name": "Esquema Crear storyboard",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "parameters": {
+        "jsonSchemaExample": "{\"storyboard\": [{\"stage\": \"beginning\", \"prompt\": \"Inicio\"}, {\"stage\": \"middle\", \"prompt\": \"Desarrollo\"}, {\"stage\": \"end\", \"prompt\": \"Cierre\"}]}"
+      },
+      "id": "0d0327e7-9494-4f24-8be8-7d258c451be4",
+      "position": [
+        900,
+        0
+      ]
+    },
+    {
+      "name": "Preparar storyboard",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "return [{json:$json.output}];"
+      },
+      "id": "709253c1-04d6-41d7-834b-fb0cd7ca478e",
+      "position": [
+        1200,
+        0
+      ]
+    },
+    {
+      "name": "Renderizar MP4",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "url": "http://media-local:8000/render",
+        "options": {
+          "timeout": 120000
+        },
+        "method": "POST",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}"
+      },
+      "id": "d43566d5-e8b9-4d0d-9f61-0355f33b5ef4",
+      "position": [
+        1500,
+        0
+      ]
+    },
+    {
+      "name": "Descargar MP4",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "url": "={{ $json.video.url }}",
+        "options": {
+          "timeout": 120000,
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "data"
+            }
+          }
+        }
+      },
+      "id": "184d3937-ebc1-416e-8b27-91b0db2ccf99",
+      "position": [
+        1800,
+        0
+      ]
+    },
+    {
+      "name": "Guía local",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "# Versión local\nOriginal: `video_generation_agent.json`\n\nSalida binaria MP4 descargable en Descargar MP4. Tarjetas de texto de cinco segundos, sin audio. Sin Veo, Gemini de imágenes, R2 ni URLs públicas. No equivale a video generativo.\n\nConfigura Ollama (`http://ollama:11434`) o sustituye el modelo por tu Codex Chat Model ya instalado. Consulta README.md de esta carpeta.",
+        "width": 650,
+        "height": 240
+      },
+      "id": "251845e1-91ab-496c-8218-0d4603c6fe89",
+      "position": [
+        0,
+        -360
+      ]
+    }
+  ],
+  "connections": {
+    "Formulario": {
+      "main": [
+        [
+          {
+            "node": "Crear storyboard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama 3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Crear storyboard",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Esquema Crear storyboard": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Crear storyboard",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Crear storyboard": {
+      "main": [
+        [
+          {
+            "node": "Preparar storyboard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar storyboard": {
+      "main": [
+        [
+          {
+            "node": "Renderizar MP4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Renderizar MP4": {
+      "main": [
+        [
+          {
+            "node": "Descargar MP4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Guatemala"
+  },
+  "pinData": {}
+}

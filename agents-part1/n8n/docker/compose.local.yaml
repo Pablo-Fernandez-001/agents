@@ -1,0 +1,42 @@
+# Extiende compose.yaml sin modificar tus ajustes ni tus volúmenes actuales.
+services:
+  n8n:
+    environment:
+      NODE_FUNCTION_ALLOW_BUILTIN: url
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: competitor_monitoring
+      POSTGRES_USER: competitor
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Define POSTGRES_PASSWORD in .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ../docker-postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U competitor -d competitor_monitoring"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    volumes:
+      - ollama_local:/root/.ollama
+  media-local:
+    build: ./media-local
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:uid=1000,gid=1000,mode=700,size=256m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    cpus: 2
+
+volumes:
+  postgres_data:
+    name: n8n_learning_postgres_data
+  ollama_local:

@@ -1,0 +1,72 @@
+{
+  "name": "Herramienta image local · local",
+  "nodes": [
+    {
+      "name": "Entrada",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "id": "a088a335-8b00-441b-a84a-b21f1bdea7d0",
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Crear archivo",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "url": "http://media-local:8000/image",
+        "options": {
+          "timeout": 120000
+        },
+        "method": "POST",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({prompt: $json.prompt || $json.query}) }}"
+      },
+      "id": "79a3edb0-decd-443e-8388-298ba32bf227",
+      "position": [
+        300,
+        0
+      ]
+    },
+    {
+      "name": "Guía local",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "# Versión local\nOriginal: `image_generation_tool.json`\n\nImagen: tarjeta SVG con el prompt. Video: MP4 silencioso de tarjetas del storyboard; no genera escenas fotográficas ni avatares. Servicio media-local requerido.\n\nConfigura Ollama (`http://ollama:11434`) o sustituye el modelo por tu Codex Chat Model ya instalado. Consulta README.md de esta carpeta.",
+        "width": 650,
+        "height": 240
+      },
+      "id": "59c67cca-26fe-4676-8ad3-c3e30302ec6e",
+      "position": [
+        0,
+        -360
+      ]
+    }
+  ],
+  "connections": {
+    "Entrada": {
+      "main": [
+        [
+          {
+            "node": "Crear archivo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Guatemala"
+  },
+  "pinData": {}
+}

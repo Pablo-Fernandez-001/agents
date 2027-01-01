@@ -1,0 +1,541 @@
+{
+  "name": "expressions · local",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        304,
+        0
+      ],
+      "id": "ccb8c253-3d0b-4806-8813-6a0ab21e1710",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "760b2ee1-c89d-4d1b-b340-bc7f490d3583",
+              "name": "first_name",
+              "value": "=rhys",
+              "type": "string"
+            },
+            {
+              "id": "b42af0d9-fce7-4133-860b-5da5bc273490",
+              "name": "sir_name",
+              "value": "fisher",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        512,
+        0
+      ],
+      "id": "dd81e5ea-121f-4f69-92e0-b0a42ff9553c",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "ea863182-233b-46d7-afca-e70d28f85ebe",
+              "name": "full_name",
+              "value": "={{ $json.first_name }} {{ $json.sir_name }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        720,
+        0
+      ],
+      "id": "be0fbd53-97f8-4c5d-b47a-5ccf125b3385",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {
+        "content": "## Basic reference\n\n**Pull values from earlier nodes**",
+        "height": 128
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        900,
+        0
+      ],
+      "id": "1487fed0-1525-48cb-a9ad-2a993a2b8140",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## String concatenation:\n\n**Build dynamic messages**",
+        "height": 128
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        192
+      ],
+      "id": "54b7d673-71ae-4649-829f-4e4634c8b0ef",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## Accessing Nested or Array Data:\n\n**Work with deeper structures.**",
+        "height": 128
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        400
+      ],
+      "id": "54cb9193-94a1-4e24-b218-cb7d7207f647",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"user\": {\n    \"id\": 123,\n    \"profile\": {\n      \"first_name\": \"Aisha\",\n      \"last_name\": \"Kumar\",\n      \"email\": \"aisha.kumar@example.com\",\n      \"location\": {\n        \"city\": \"Bangalore\",\n        \"country\": \"India\"\n      }\n    },\n    \"roles\": [\n      {\n        \"name\": \"admin\",\n        \"active\": true\n      },\n      {\n        \"name\": \"editor\",\n        \"active\": false\n      }\n    ]\n  },\n  \"order\": {\n    \"id\": \"ORD-9087\",\n    \"items\": [\n      { \"name\": \"Keyboard\", \"price\": 49.99 },\n      { \"name\": \"Mouse\", \"price\": 19.99 }\n    ]\n  }\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        512,
+        416
+      ],
+      "id": "50f1c695-edf4-4bff-8f1a-7a9deeaa2a32",
+      "name": "Edit Fields2"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f6489bc6-ebb4-4748-aae9-2df56e087418",
+              "name": "Get email",
+              "value": "={{$json[\"user\"][\"profile\"][\"email\"]}}",
+              "type": "string"
+            },
+            {
+              "id": "2e47cc39-42ed-405d-8e75-ddea1ac0f911",
+              "name": "Get city",
+              "value": "={{$json.user.profile.location.city}}",
+              "type": "string"
+            },
+            {
+              "id": "51cec008-0d14-4bec-a754-0bd9445347f6",
+              "name": "Get first item name",
+              "value": "={{$json.order.items[0].name}}",
+              "type": "string"
+            },
+            {
+              "id": "94be4db3-b706-4893-9a88-42e9731389aa",
+              "name": "Get second item price",
+              "value": "={{$json.order.items[1].price}}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        720,
+        416
+      ],
+      "id": "c9f5e420-ab75-44fe-95ac-366e3364c72f",
+      "name": "Edit Fields3"
+    },
+    {
+      "parameters": {
+        "content": "## Doing Calculations or Logic:\n\n**A Set node calculating totals.**",
+        "height": 128
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        608
+      ],
+      "id": "c3238fb4-cacf-45b5-888a-5228c3e686e8",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"item\": \"Keyboard\",\n  \"price\": 49.99,\n  \"quantity\": 2,\n  \"status\": \"paid\"\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        512,
+        624
+      ],
+      "id": "d170c603-f9ec-4f0f-a5d1-b8bc54137137",
+      "name": "Edit Fields4"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5c6a6c02-267c-4d79-bdd4-330e9a7d20bb",
+              "name": "Total",
+              "value": "={{ $json.price * $json.quantity }}",
+              "type": "string"
+            },
+            {
+              "id": "62c426dd-4c4d-4900-affc-e7f4700e85a4",
+              "name": "Discounted total (10% off)",
+              "value": "={{ $json.price * $json.quantity * 0.9 }}",
+              "type": "string"
+            },
+            {
+              "id": "083feb08-532b-4d84-a6d8-42ac12d6be12",
+              "name": "Payment label",
+              "value": "={{ $json.status === \"paid\" ? \"✅ Paid\" : \"❌ Unpaid\" }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        720,
+        624
+      ],
+      "id": "57c58a6c-2f11-4dac-a7c9-1658ed61e2ef",
+      "name": "Edit Fields5"
+    },
+    {
+      "parameters": {
+        "content": "## Working with Dates:\n\n**Transform and compute dates.**"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        816
+      ],
+      "id": "303490c4-c759-4b36-8bef-04161dcf66d5",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "5eb5511d-ddd8-4cae-8428-48065807e7e0",
+              "name": "Current Timestamp",
+              "value": "={{ new Date().toISOString() }}",
+              "type": "string"
+            },
+            {
+              "id": "96607c17-1a17-4d2b-b702-303f4289ce93",
+              "name": "Readable Date",
+              "value": "={{ new Date().toLocaleString() }}",
+              "type": "string"
+            },
+            {
+              "id": "e551b159-7dc1-472d-863e-3e50a4f48323",
+              "name": "Due Date (3 days from now)",
+              "value": "={{ $now.plus({ days: 3 }).toISODate() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        512,
+        848
+      ],
+      "id": "be4ec076-3b4f-4a8c-8d8e-8636d2a0e0b0",
+      "name": "Edit Fields6"
+    },
+    {
+      "parameters": {
+        "content": "## Functions\n\n**Use JavaScript functions right inside expressions for custom logic.**"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        1024
+      ],
+      "id": "0f55ab3c-4a29-434d-b98c-b051e3694c11",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"product\": \"Keyboard\",\n  \"price\": 49.99,\n  \"taxRate\": 0.2\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        512,
+        1056
+      ],
+      "id": "45d6fae4-a8a7-4786-888b-5be54d46f144",
+      "name": "Edit Fields7"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "56a9e97a-054f-4a39-bc4d-3bf9568fdd36",
+              "name": "Price with tax (multi-line)",
+              "value": "={{ (() => { const price = $json.price; const tax = $json.taxRate; const total = price + (price * tax); return total.toFixed(2); })() }}",
+              "type": "string"
+            },
+            {
+              "id": "13f3f1d7-452d-4bcc-ae00-d8c7cdcfe5dd",
+              "name": "Category label",
+              "value": "={{ (() => { return $json.price > 100 ? \"💎 Premium\" : \"💡 Standard\"; })() }}",
+              "type": "string"
+            },
+            {
+              "id": "2a4e6e12-7009-40c5-a73e-eb9004b4b3c0",
+              "name": "Price Category with Ranges",
+              "value": "={{ (() => {\n  const price = $json.price;\n  if (price > 100) return \"💎 Premium\";\n  if (price > 50) return \"✨ Mid-range\";\n  return \"💡 Budget\";\n})() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        720,
+        1056
+      ],
+      "id": "b47e7c75-73f9-4e21-91ca-ab21c2c7a26a",
+      "name": "Edit Fields8"
+    },
+    {
+      "parameters": {
+        "content": "## Combine Everything\n\n**Mix multiple techniques to create powerful expressions.**"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        1248
+      ],
+      "id": "871f8fb4-9701-4fc2-8a02-2793c634d22a",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"name\": \"Aisha\",\n  \"price\": 49.99,\n  \"qty\": 2\n}\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        512,
+        1264
+      ],
+      "id": "ad70b2e6-678b-4999-997c-377896cb80af",
+      "name": "Edit Fields9"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "2f55ea86-758d-440d-bd72-7235aab2d1eb",
+              "name": "message",
+              "value": "={{ `Hi ${$json.name}, your total is $${($json.price * $json.qty).toFixed(2)} due by ${$now.plus({ days: 2 }).toISODate()}.` }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        720,
+        1264
+      ],
+      "id": "ec0d356a-52d2-40c4-a8b7-dedc3cf3c2fe",
+      "name": "Edit Fields10"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b533aab2-a60e-4b4b-8aa5-ad6da17c2fdc",
+              "name": "email_header",
+              "value": "=Hi {{ `${$json[\"first_name\"]} ${$json[\"sir_name\"]}` }}",
+              "type": "string"
+            },
+            {
+              "id": "af97de74-b23d-424b-b806-2fcee678cd14",
+              "name": "email_body",
+              "value": "=If you want to handle missing data safely, add trim like this. \n\n{{ `${$json?.first_name ?? \"\"} ${$json?.sir_name ?? \"\"}`.trim() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        720,
+        192
+      ],
+      "id": "e61966de-b337-4f82-b593-df54789ea908",
+      "name": "Edit Fields11"
+    },
+    {
+      "name": "Guía local",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "# Versión local\nOriginal: `expressions.json`\n\nModelos locales. No usa credenciales ni datos fijados del instructor. Facturas: solo PDF con texto, sin OCR. Soporte: datos ficticios. Chistes: máximo tres intentos.\n\nConfigura Ollama (`http://ollama:11434`) o sustituye el modelo por tu Codex Chat Model ya instalado. Consulta README.md de esta carpeta.",
+        "width": 650,
+        "height": 240
+      },
+      "id": "e402006f-eba2-46fb-9655-2828c24e07ce",
+      "position": [
+        0,
+        -360
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Edit Fields4",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Edit Fields6",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Edit Fields7",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Edit Fields9",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Edit Fields11",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields4": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields7": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields9": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields10",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "nodeGroups": []
+}

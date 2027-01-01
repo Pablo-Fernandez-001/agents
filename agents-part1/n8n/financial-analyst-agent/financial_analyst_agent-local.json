@@ -1,0 +1,303 @@
+{
+  "name": "financial_analyst_agent",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "### Tools",
+        "height": 192,
+        "width": 368
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -288,
+        848
+      ],
+      "id": "35cdd274-d24f-4294-acbf-0c69331cf5b2",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "# financial_analyst_agent\n",
+        "height": 544,
+        "width": 1184,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -800,
+        512
+      ],
+      "id": "6cd311d6-b813-4560-ad5d-d8d078e4550c",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "### Intelligence",
+        "height": 192,
+        "width": 368
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -672,
+        848
+      ],
+      "id": "252ef2b0-dae0-412c-8f0c-24af399e701e",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "### Data Schema",
+        "height": 192,
+        "width": 272
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        96,
+        848
+      ],
+      "id": "cace19cd-a7dd-421c-8f33-75059036ce80",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -720,
+        624
+      ],
+      "id": "4c021546-8314-44c7-9241-635d82e94ded",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "43275f59-fae5-4a94-9b73-8d2d9bc9fa72",
+              "name": "user_message",
+              "value": "Compare AAPL and MSFT 5-day performance and provide numeric returns",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -512,
+        624
+      ],
+      "id": "25f79002-8cf8-4022-94c8-ef89bec44b5d",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.user_message }}",
+        "hasOutputParser": true,
+        "options": {
+          "maxIterations": 6,
+          "systemMessage": "Use yr_get_history to fetch prices. For each ticker pass its indicators.quote[0].close array to run_finance_analysis as JSON {\"closes\":[...]}. Never invent prices. Report first-to-last observed close return, observation dates, missing values, and that this is not adjusted total return. Tool failure is not a zero return. Return action, tool_result, answer."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        -304,
+        624
+      ],
+      "id": "9880116a-21a7-40ba-bb93-cd077ad5a948",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "qwen2.5:7b",
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        -592,
+        912
+      ],
+      "id": "51bd503a-ee2d-444b-a699-dd672bb247b4",
+      "name": "Ollama 8"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $workflow.id }}{{ $now }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        -432,
+        912
+      ],
+      "id": "7ba673a7-63d2-4b17-83b3-16bb62e51e2d",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"action\": \"\",\n  \"tool_result\": \"\",\n  \"answer\": \"\"\n}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        192,
+        896
+      ],
+      "id": "840e556a-ae09-425c-9f1b-0cc08a77d6d3",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "toolDescription": "Get recent OHLCV time series for a ticker and timeframe. Inputs: ticker (e.g., AAPL), period (e.g., 5d, 1mo, 3mo), interval (e.g., 1d, 1h, 5m). Use for comparisons, percent returns, and short trend analysis.",
+        "url": "=https://query1.finance.yahoo.com/v8/finance/chart/{{ encodeURIComponent($fromAI(\"ticker\", \"Ticker, por ejemplo AAPL\", \"string\")) }}",
+        "options": {},
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "range",
+              "value": "={{ $fromAI(\"period\", \"5d, 1mo o 3mo\", \"string\", \"5d\") }}"
+            },
+            {
+              "name": "interval",
+              "value": "={{ $fromAI(\"interval\", \"1d, 1h o 5m\", \"string\", \"1d\") }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.httpRequestTool",
+      "typeVersion": 4.2,
+      "position": [
+        -240,
+        896
+      ],
+      "id": "2995be80-caaa-4876-90e5-86c3edbe909b",
+      "name": "yr_get_history"
+    },
+    {
+      "parameters": {
+        "description": "Input query: JSON string {\"closes\":[100,110,null,120]}. Calculate first-to-last observed close return; nulls omitted. No arbitrary code execution.",
+        "jsCode": "const { closes } = JSON.parse(query);\nif (!Array.isArray(closes) || closes.some(x => x !== null && (typeof x !== 'number' || !Number.isFinite(x) || x <= 0))) throw new Error('closes debe contener precios positivos o null');\nconst valid = closes.filter(x => x !== null);\nif (valid.length < 2) throw new Error('Se necesitan al menos dos precios');\nconst first = valid[0], last = valid.at(-1);\nreturn JSON.stringify({ first, last, observations: valid.length, return_pct: Math.round(((last / first) - 1) * 1e10) / 1e8 });"
+      },
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.3,
+      "position": [
+        -80,
+        896
+      ],
+      "id": "efabe9aa-e7b9-456d-85bb-a197f76dbfe3",
+      "name": "run_finance_analysis"
+    },
+    {
+      "name": "Guía local",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "# Versión local\nOriginal: `financial_analyst_agent.json`\n\nYahoo puede limitar solicitudes. Cálculo determinista sobre cierres observados; sin Code Interpreter de pago.\n\nConfigura Ollama (`http://ollama:11434`) o sustituye el modelo por tu Codex Chat Model ya instalado. Consulta README.md de esta carpeta.",
+        "width": 650,
+        "height": 240
+      },
+      "id": "e23b53eb-d474-43f7-abc7-4f7e98c9fa47",
+      "position": [
+        0,
+        -360
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama 8": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "yr_get_history": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "run_finance_analysis": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

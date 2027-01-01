@@ -1,0 +1,293 @@
+{
+  "name": "Testimonios simulados · local",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Testimonial Simulator",
+        "formDescription": "Genera tres situaciones y un MP4 de tarjetas. Testimonios ficticios, sin avatares ni voz.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Persona Selection",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Omar US Developer"
+                  },
+                  {
+                    "option": "Sarah UK Nurse"
+                  },
+                  {
+                    "option": "Emily US Foodie"
+                  },
+                  {
+                    "option": "Clara US Health Coach"
+                  },
+                  {
+                    "option": "Jordan US Tattoo Artist"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Product",
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        80,
+        128
+      ],
+      "id": "32b4e20e-9283-4c1a-be82-d8a5d4975d37",
+      "name": "On form submission",
+      "webhookId": "1716c6a1-3394-409b-9f44-bad60f945923"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Define personas manually here.\n// Replace the placeholder text with real values.\n\nconst personas = {\n  \"Omar US Developer\": {\n    name: \"Omar Ali\",\n    age: \"32\",\n    gender: \"Male\",\n    location: \"San Francisco\",\n    occupation: \"Software Engineer\",\n    income: \"$200,000\",\n    background: \"This individual's life revolves around exploration and understanding. They are deeply curious about the world, people, and how things work, often delving into complex topics such as philosophy, history, and the human psyche. Their online presence is a reflection of their inner world - an active, thoughtful space where they seek to make connections, exchange ideas, and learn from others. They love the act of learning and self-improvement. They have a strong desire to make things better for themselves and the world around them, expressed through their writing and interactions. This person is committed to their craft, valuing beauty and truth, and finds joy in the small, everyday aspects of life. They are fascinated by the power of human connection and the potential for growth within communities. They are known for their inquisitive nature, often posing questions and seeking different perspectives to broaden their understanding of the world. They have an open mind and are constantly seeking a deeper understanding of complex concepts and human behavior. Their curiosity is a constant source of inspiration, driving them to explore new ideas, challenge their beliefs, and make meaningful connections with others.\"\n  },\n  \"Sarah UK Nurse\": {\n    name: \"Sarah Thomspon\",\n    age: \"55\",\n    gender: \"Woman\",\n    location: \"Manchester, UK\",\n    occupation: \"Nurse\",\n    income: \"GBP 55k\",\n    background: \"Sarah is a dedicated Registered Nurse with over thirty years of experience in the NHS. Raised in a working-class family, she was inspired to pursue nursing by her strong desire to help others and provide compassionate care. She is married, owns her home, and is a devout Christian, finding strength in her faith and family. Sarah is a strong advocate for her patients and believes healthcare is a fundamental right. She enjoys reading, gardening, and spending time outdoors, which helps her manage the stress that comes with her demanding job. Throughout her career, she has consistently strived to improve her skills and provide the best possible care to her patients.\"\n  },\n  \"Emily US Foodie\": {\n    name: \"Emily Carter\",\n    age: \"21\",\n    gender: \"Female\",\n    location: \"Los Angeles, CA\",\n    occupation: \"Student\",\n    income: \"NA\",\n    background: \"Emily Carter is a 21-year-old college student at UCLA, majoring in Digital Marketing. Originally from a small town in Oregon, she moved to Los Angeles to pursue her passion for marketing and content creation. She's an avid foodie, constantly exploring LA's diverse culinary landscape and documenting her experiences on TikTok and Instagram. Her content focuses on restaurant reviews, food trends, and lifestyle content, and she hopes to work in social media marketing after graduation.\"\n  },\n  \"Clara US Health Coach\": {\n    name: \"Clara Johnson\",\n    age: \"35\",\n    gender: \"Female\",\n    location: \"New York City, NY\",\n    occupation: \"Health Coach\",\n    income: \"$70k\",\n    background: \"Clara, a certified holistic health coach, was raised in a culturally diverse household where natural wellness was a way of life. Inspired by her family's practices, she pursued a certification in holistic health and launched her coaching business in NYC. Through her work at NaturalHealth Inc., Clara focuses on promoting holistic beauty methods, integrating wellness with skincare, and educating others on the benefits of natural products. She is passionate about community workshops and uses her platform to share DIY beauty techniques, encouraging others to embrace natural wellness. She is a Buddhist who believes beauty comes from within and enjoys meditation, nature walks, and creating healthy meals.\"\n  },\n  \"Jordan US Tattoo Artist\": {\n    name: \"Jordan McCulloch\",\n    age: \"Age 55\",\n    gender: \"Male\",\n    location: \"Portland, OR, USA\",\n    occupation: \"Tattoo Artist\",\n    income: \"$48k\",\n    background: \"Jordan grew up in a small coastal town in Oregon before moving to Portland to embrace the city’s alternative scene and vibrant art community. With a talent for visual storytelling and a welcoming demeanor, Jordan found a calling in tattoo artistry, channeling creativity into meaningful body art for friends and clients. Passionate about authentic self-expression and forging real connections, Jordan has built a loyal client base and a network of close friends who share a love of indie music, art shows, and late-night philosophical discussions. Jordan values openness in relationships and tends to express themselves candidly, both in art and conversation. When not at the tattoo studio, Jordan spends time volunteering for LGBTQ+ causes, making zines, and exploring the city’s eclectic food scene.\"\n  }\n};\n\n// Grab the binary from the original form submission\nconst binary = $items(\"On form submission\")[0].binary;\n\n// Return both JSON and binary\nreturn [\n  {\n    json: {\n      personas\n    },\n    binary // 🔥 carry the file forward\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        672,
+        128
+      ],
+      "id": "506f7e9e-86f7-4c99-8ab9-aa706ee154c5",
+      "name": "Define personas"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Pull data directly from the form trigger node\nconst formNode = \"On form submission\";  \nconst formData = $items(formNode)[0].json;\n\n// 1. Persona Selection\nconst personaKey = formData[\"Persona Selection\"];\nif (!personaKey) {\n  throw new Error(\"No 'Persona' provided in form submission\");\n}\n\n// 2. Get personas directly from previous node (define personas)\nconst personas = $json.personas;\n\n// Look up the full persona details\nconst personaDetails = personas[personaKey];\nif (!personaDetails) {\n  throw new Error(`Persona '${personaKey}' not found in personas object`);\n}\n\n// 3. Get binary data from the form submission\nconst binary = $items(formNode)[0].binary;\n\n// 4. Return persona details + binary\nreturn [\n  {\n    json: {\n      persona: personaDetails\n    },\n    binary\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        928,
+        128
+      ],
+      "id": "0a7143b8-b24f-40f4-8d21-0f229d9548e6",
+      "name": "Set personas"
+    },
+    {
+      "parameters": {
+        "schemaType": "manual",
+        "inputSchema": "{\n  \"$schema\": \"http://json-schema.org/draft-07/schema#\",\n  \"title\": \"Persona Buying Situations\",\n  \"type\": \"object\",\n  \"properties\": {\n    \"persona\": {\n      \"type\": \"string\",\n      \"description\": \"Name or identifier for the persona\"\n    },\n    \"buying_situations\": {\n      \"type\": \"object\",\n      \"description\": \"Three buying situations with details\",\n      \"patternProperties\": {\n        \"^[a-zA-Z0-9_]+$\": {\n          \"type\": \"object\",\n          \"properties\": {\n            \"situation\": {\n              \"type\": \"string\",\n              \"description\": \"Short description of the situation\"\n            },\n            \"location\": {\n              \"type\": \"string\",\n              \"description\": \"Where the situation takes place\"\n            },\n            \"trigger\": {\n              \"type\": \"string\",\n              \"description\": \"Event or reason that triggered the buying moment\"\n            },\n            \"evaluation\": {\n              \"type\": \"string\",\n              \"description\": \"Considerations or alternatives evaluated\"\n            },\n            \"conclusion\": {\n              \"type\": \"string\",\n              \"description\": \"The ultimate buying decision and reasoning\"\n            }\n          },\n          \"required\": [\n            \"situation\",\n            \"location\",\n            \"trigger\",\n            \"evaluation\",\n            \"conclusion\"\n          ],\n          \"additionalProperties\": false\n        }\n      },\n      \"minProperties\": 3,\n      \"maxProperties\": 3\n    }\n  },\n  \"required\": [\"persona\", \"buying_situations\"],\n  \"additionalProperties\": false\n}\n"
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1392,
+        336
+      ],
+      "id": "62628e18-f2ed-421e-bead-94da6534f51a",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "model": "qwen2.5:7b",
+        "options": {
+          "temperature": 0.2
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        1200,
+        336
+      ],
+      "id": "141f96bc-2faf-473c-a0ab-be7b48680839",
+      "name": "Ollama 5"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Role play as {{ $json.persona.name }}, a {{$json.persona.age}} {{$json.persona.gender}} from {{$json.persona.location}}, works as a {{$json.persona.occupation}} earning {{$json.persona.income}}. {{$json.persona.background}}. You have been invited to review a new product concept and reveal some deep, personal, and meaningful insights into when you would buy this offer. Your responses should be great examples of initial reactions to the concept, but also reveal what moments triggered you to search for this product, how you considered competing alternatives, and why ultimately you chose to buy this specific offer.\n\nRespond only with a valid JSON object. No markdown, code blocks, explanation, or escape characters — just raw JSON.\n\nExample output format:\n{\n  \"persona\": \"Rhys UK Entrepreneur\",\n  \"buying_situations\": {\n    \"celebrating_milestone\": {\n      \"situation\": \"Celebrating a business milestone\",\n      \"location\": \"Private members' club in London\",\n      \"trigger\": \"Closed a major deal with a new international client\",\n      \"evaluation\": \"Considered champagne and high-end cocktails, but wanted something more personal and rooted in tradition\",\n      \"conclusion\": \"Chose a premium single malt whisky to mark the achievement and share with colleagues, as it symbolised craftsmanship and success\"\n    },\n    \"hosting_partners\": {\n      \"situation\": \"Hosting international partners\",\n      \"location\": \"Home office in Manchester\",\n      \"trigger\": \"Inviting overseas investors to discuss the next round of funding\",\n      \"evaluation\": \"Compared various spirits that would reflect UK culture; whisky stood out as a distinctly British offering\",\n      \"conclusion\": \"Bought a respected Scottish whisky to showcase local heritage and create a more authentic, memorable experience for guests\"\n    },\n    \"relaxing_weekend\": {\n      \"situation\": \"Relaxing after a long week\",\n      \"location\": \"Apartment balcony overlooking the city\",\n      \"trigger\": \"Needed a way to unwind after late nights preparing pitches and handling staff issues\",\n      \"evaluation\": \"Looked at beer, gin, and wine; whisky appealed because it felt slower, more intentional, and suited to reflection\",\n      \"conclusion\": \"Chose whisky as a ritual drink — poured neat into a favourite glass, symbolising a pause and moment of clarity\"\n    }\n  }\n}\n\nRules:\n- Always choose exactly 3 buying_situations.\n- Return only a single root-level JSON object (no arrays).\n- Do not wrap the JSON in quotes.\n- Do not insert escape characters like \\n or \\\".\n- Ensure all property names and string values use standard double quotes (\").\n- Ensure each buying_situation includes: situation, location, trigger, evaluation, conclusion.\n- Do not stop mid-way; close all braces and brackets.\n- If uncertain, return {}.\n\nProduct concept: {{ $(\"On form submission\").first().json.Product }}. This is a fictional simulation, not a real customer endorsement.",
+        "hasOutputParser": true,
+        "options": {
+          "maxIterations": 5
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        1216,
+        128
+      ],
+      "id": "35245b64-6028-4c55-9b39-15364f1691b7",
+      "name": "AI Agent: Buying Situation"
+    },
+    {
+      "name": "Preparar storyboard",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "const situations = $json.output.buying_situations;\nreturn [{json:{storyboard:Object.values(situations).map(s=>({prompt:'SIMULACIÓN FICTICIA. '+s.situation+' — '+s.trigger+' — '+s.conclusion}))}}];"
+      },
+      "id": "e0d5c154-39d6-4b7f-8ec7-12fc97b4c4f2",
+      "position": [
+        1800,
+        0
+      ]
+    },
+    {
+      "name": "Renderizar MP4",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "url": "http://media-local:8000/render",
+        "options": {
+          "timeout": 120000
+        },
+        "method": "POST",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}"
+      },
+      "id": "695aac30-c9d0-4991-95a1-f3c09d57a54f",
+      "position": [
+        0,
+        260
+      ]
+    },
+    {
+      "name": "Descargar MP4",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "parameters": {
+        "url": "={{ $json.video.url }}",
+        "options": {
+          "timeout": 120000,
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "data"
+            }
+          }
+        }
+      },
+      "id": "02ffab3b-bdf7-42fe-9e1e-040739a59e75",
+      "position": [
+        300,
+        260
+      ]
+    },
+    {
+      "name": "Guía local",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "# Versión local\nOriginal: `testimonial video generator agent.json`\n\nSalida binaria MP4 descargable en Descargar MP4. Tarjetas de texto de cinco segundos, sin audio. Sin Veo, Gemini de imágenes, R2 ni URLs públicas. No equivale a video generativo.\n\nConfigura Ollama (`http://ollama:11434`) o sustituye el modelo por tu Codex Chat Model ya instalado. Consulta README.md de esta carpeta.",
+        "width": 650,
+        "height": 240
+      },
+      "id": "91b93bd1-6e97-45d9-aa68-b201c0b862b7",
+      "position": [
+        0,
+        -360
+      ]
+    }
+  ],
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Define personas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Define personas": {
+      "main": [
+        [
+          {
+            "node": "Set personas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set personas": {
+      "main": [
+        [
+          {
+            "node": "AI Agent: Buying Situation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent: Buying Situation",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama 5": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent: Buying Situation",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent: Buying Situation": {
+      "main": [
+        [
+          {
+            "node": "Preparar storyboard",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar storyboard": {
+      "main": [
+        [
+          {
+            "node": "Renderizar MP4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Renderizar MP4": {
+      "main": [
+        [
+          {
+            "node": "Descargar MP4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Guatemala"
+  },
+  "pinData": {}
+}
